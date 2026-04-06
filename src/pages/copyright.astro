@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="저작권 안내" description="딸깍.com 저작권 안내 및 콘텐츠 삭제 요청">
+  <article style="max-width: 720px; margin: 0 auto; padding-top: var(--space-4);">
+    <h1 style="font-size: var(--text-title); font-weight: var(--weight-bold); margin-bottom: var(--space-6);">저작권 안내</h1>
+    <p style="font-size: var(--text-caption); color: var(--color-on-surface-subtle); margin-bottom: var(--space-8);">최종 수정일: 2026년 4월 6일</p>
+
+    <section style="margin-bottom: var(--space-8); line-height: 1.8; font-size: var(--text-small); color: var(--color-on-surface-muted);">
+      <h2 style="font-size: var(--text-heading); font-weight: var(--weight-semibold); color: var(--color-on-surface); margin-bottom: var(--space-3);">콘텐츠 출처 및 이용</h2>
+      <p>딸깍.com은 공개된 RSS 피드와 API를 통해 콘텐츠를 수집하며, 원문을 직접 게재하지 않습니다. 모든 콘텐츠는 AI에 의해 자동 요약되며, 원문 링크를 항상 함께 제공합니다.</p>
+      <ul style="margin-top: var(--space-2); padding-left: var(--space-5);">
+        <li>뉴스 요약: 원문의 핵심 내용을 3-5문장으로 AI 요약</li>
+        <li>연구 논문: CC BY 또는 CC BY-SA 라이선스 논문만 요약 표시. 그 외 라이선스는 제목과 링크만 표시</li>
+        <li>모든 요약에는 "AI 요약" 라벨과 원문 링크가 포함됩니다</li>
+      </ul>
+    </section>
+
+    <section style="margin-bottom: var(--space-8); line-height: 1.8; font-size: var(--text-small); color: var(--color-on-surface-muted);">
+      <h2 style="font-size: var(--text-heading); font-weight: var(--weight-semibold); color: var(--color-on-surface); margin-bottom: var(--space-3);">AI 생성 콘텐츠 면책</h2>
+      <p>본 사이트의 요약 콘텐츠는 인공지능(AI)에 의해 자동 생성되었으며, 원문의 내용과 다를 수 있습니다. 정확한 정보는 원문을 확인하세요. 딸깍.com은 AI 요약의 정확성, 완전성 또는 적시성에 대해 보증하지 않습니다.</p>
+    </section>
+
+    <section style="margin-bottom: var(--space-8); line-height: 1.8; font-size: var(--text-small); color: var(--color-on-surface-muted);">
+      <h2 style="font-size: var(--text-heading); font-weight: var(--weight-semibold); color: var(--color-on-surface); margin-bottom: var(--space-3);">콘텐츠 삭제 요청</h2>
+      <p>저작권자가 자신의 콘텐츠 요약 삭제를 원하시는 경우, 아래 정보와 함께 이메일을 보내주시기 바랍니다. 유효한 요청은 <strong>3영업일 이내</strong>에 처리됩니다.</p>
+
+      <div style="margin-top: var(--space-4); padding: var(--space-5); border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: var(--glass-bg);">
+        <h3 style="font-size: var(--text-body); font-weight: var(--weight-semibold); margin-bottom: var(--space-3);">삭제 요청 양식</h3>
+        <p><strong>수신:</strong> copyright@ttalkkak.com</p>
+        <p style="margin-top: var(--space-2);"><strong>필수 포함 정보:</strong></p>
+        <ol style="padding-left: var(--space-5); margin-top: var(--space-1);">
+          <li>저작권이 있는 원본 콘텐츠의 URL</li>
+          <li>딸깍.com에서 해당 콘텐츠가 표시되는 URL</li>
+          <li>요청자의 이름 및 연락처</li>
+          <li>저작권 보유 사실을 확인하는 진술</li>
+        </ol>
+      </div>
+
+      <p style="margin-top: var(--space-3);">본 절차는 대한민국 저작권법 제103조(온라인서비스제공자의 의무) 및 미국 DMCA(Digital Millennium Copyright Act)의 통지 및 삭제 절차를 준용합니다.</p>
+    </section>
+
+    <section style="margin-bottom: var(--space-8); line-height: 1.8; font-size: var(--text-small); color: var(--color-on-surface-muted);">
+      <h2 style="font-size: var(--text-heading); font-weight: var(--weight-semibold); color: var(--color-on-surface); margin-bottom: var(--space-3);">사이트 자체 콘텐츠</h2>
+      <p>&copy; 2026 딸깍.com. 딸깍.com이 자체 제작한 콘텐츠(가이드, 리뷰, 튜토리얼)의 저작권은 딸깍.com에 있습니다.</p>
+    </section>
+  </article>
+</BaseLayout>
