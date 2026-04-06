@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GlassCard from '../components/GlassCard.astro';
+
+export const prerender = true;
+
+const categories = [
+  { name: '뉴스', href: '/news', icon: '📰', description: 'AI 업계 최신 동향', color: 'var(--color-primary)' },
+  { name: '연구', href: '/research', icon: '📄', description: 'ArXiv 논문 요약', color: 'var(--color-secondary)' },
+  { name: '도구', href: '/tools', icon: '🛠', description: 'AI 도구 디렉토리', color: 'var(--color-accent)' },
+  { name: '팁', href: '/tips', icon: '💡', description: '바이브코딩 가이드', color: '#f472b6' },
+];
+---
+
+<BaseLayout title="홈">
+  <!-- Hero Section -->
+  <section style="text-align: center; padding: var(--space-16) 0 var(--space-12);">
+    <h1 style="font-size: clamp(2rem, 5vw, var(--text-display)); font-weight: var(--weight-bold); margin-bottom: var(--space-4);">
+      AI 소식을
+      <span style="color: var(--color-primary);">누구보다 빠르게</span>
+    </h1>
+    <p style="font-size: var(--text-body); color: var(--color-on-surface-muted); max-width: 600px; margin: 0 auto var(--space-8);">
+      최신 트렌드, 바이브코딩 팁, 연구자료, AI 도구까지.
+      자동 수집 + AI 요약으로 한눈에 파악하세요.
+    </p>
+
+    <!-- Category Cards -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); max-width: 960px; margin: 0 auto;">
+      {categories.map(cat => (
+        <GlassCard href={cat.href}>
+          <div style="text-align: left;">
+            <span style="font-size: 1.5rem;">{cat.icon}</span>
+            <h3 style="font-size: var(--text-body); font-weight: var(--weight-semibold); margin-top: var(--space-2); color: var(--color-on-surface);">
+              {cat.name}
+            </h3>
+            <p style="font-size: var(--text-small); color: var(--color-on-surface-muted); margin-top: var(--space-1);">
+              {cat.description}
+            </p>
+          </div>
+        </GlassCard>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured News -->
+  <section style="margin-bottom: var(--space-12);">
+    <h2 style="font-size: var(--text-heading); margin-bottom: var(--space-4);">
+      오늘의 하이라이트
+    </h2>
+    <GlassCard padding="var(--space-6)">
+      <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-3);">
+        <span class="chip chip-news">AI 뉴스</span>
+      </div>
+      <h3 style="font-size: var(--text-title); font-weight: var(--weight-semibold); margin-bottom: var(--space-2);">
+        AI 큐레이션의 새로운 시작
+      </h3>
+      <p style="font-size: var(--text-body); color: var(--color-on-surface-muted); margin-bottom: var(--space-4);">
+        딸깍.com이 AI 소식, 바이브코딩 팁, 최신 연구자료를 한눈에 전달합니다.
+      </p>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: var(--text-caption); color: var(--color-on-surface-subtle);">
+          방금 -- 딸깍
+        </span>
+      </div>
+    </GlassCard>
+  </section>
+
+  <!-- Content Grid -->
+  <section style="margin-bottom: var(--space-12);">
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-4);">
+      <div>
+        <h2 style="font-size: var(--text-heading); margin-bottom: var(--space-4);">최신 피드</h2>
+        <GlassCard padding="var(--space-8)">
+          <p style="text-align: center; color: var(--color-on-surface-muted);">
+            콘텐츠 파이프라인 연동 후 최신 AI 뉴스가 표시됩니다.
+          </p>
+        </GlassCard>
+      </div>
+      <div>
+        <h2 style="font-size: var(--text-heading); margin-bottom: var(--space-4);">트렌딩 도구</h2>
+        <GlassCard padding="var(--space-8)">
+          <p style="text-align: center; color: var(--color-on-surface-muted);">
+            인기 AI 도구가 표시됩니다.
+          </p>
+        </GlassCard>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

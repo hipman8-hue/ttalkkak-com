@@ -1,0 +1,145 @@
+/* ============================================
+   딸깍 Design System - Design Tokens
+   Liquid Glass + Fluent + Material 3 Hybrid
+   ============================================ */
+
+:root {
+  /* --- Color System (M3 Dynamic Color) --- */
+  --color-primary: #818cf8;
+  --color-primary-hover: #6366f1;
+  --color-secondary: #34d399;
+  --color-secondary-hover: #10b981;
+  --color-accent: #fbbf24;
+  --color-accent-hover: #f59e0b;
+  --color-error: #f87171;
+  --color-warning: #fb923c;
+
+  /* --- Surface Colors --- */
+  --color-surface: #ffffff;
+  --color-surface-dim: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-on-surface: #0f172a;
+  --color-on-surface-muted: #64748b;
+  --color-on-surface-subtle: #94a3b8;
+
+  /* --- Glass Layer (Liquid Glass) --- */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-blur: blur(20px);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+  /* --- Shape System (M3) --- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Typography --- */
+  --font-ko: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-en: 'Inter', var(--font-ko);
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: var(--font-en);
+
+  --text-display: 2.25rem;
+  --text-title: 1.5rem;
+  --text-heading: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-caption: 0.75rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* --- Spacing --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Motion (Fluent) --- */
+  --motion-standard: 300ms ease;
+  --motion-quick: 150ms ease-out;
+  --motion-spring: 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* --- Elevation --- */
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --elevation-3: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  /* --- Layout --- */
+  --max-width: 1200px;
+  --header-height: 64px;
+}
+
+/* --- Dark Mode --- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #0f172a;
+    --color-surface-dim: #1e293b;
+    --color-surface-container: #1e293b;
+    --color-on-surface: #f1f5f9;
+    --color-on-surface-muted: #94a3b8;
+    --color-on-surface-subtle: #64748b;
+
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-bg-hover: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.4);
+
+    --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --elevation-3: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Manual dark mode class override */
+[data-theme="dark"] {
+  --color-surface: #0f172a;
+  --color-surface-dim: #1e293b;
+  --color-surface-container: #1e293b;
+  --color-on-surface: #f1f5f9;
+  --color-on-surface-muted: #94a3b8;
+  --color-on-surface-subtle: #64748b;
+
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.4);
+
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --elevation-3: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] {
+  --color-surface: #ffffff;
+  --color-surface-dim: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-on-surface: #0f172a;
+  --color-on-surface-muted: #64748b;
+  --color-on-surface-subtle: #94a3b8;
+
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  --glass-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+  --elevation-1: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --elevation-3: 0 8px 32px rgba(0, 0, 0, 0.1);
+}

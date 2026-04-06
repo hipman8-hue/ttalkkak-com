@@ -1,0 +1,140 @@
+---
+const navItems = [
+  { href: '/news', label: '뉴스' },
+  { href: '/research', label: '연구' },
+  { href: '/tools', label: '도구' },
+  { href: '/tips', label: '팁' },
+  { href: '/community', label: '커뮤니티' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="glass-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: var(--header-height);">
+  <div class="container" style="display: flex; align-items: center; justify-content: space-between; height: 100%;">
+    <!-- Logo -->
+    <a href="/" style="display: flex; align-items: center; gap: var(--space-2); text-decoration: none;">
+      <span style="font-size: var(--text-title); font-weight: var(--weight-bold); color: var(--color-on-surface);">
+        딸깍
+      </span>
+      <span style="font-size: var(--text-caption); color: var(--color-primary); font-weight: var(--weight-medium);">
+        AI
+      </span>
+    </a>
+
+    <!-- Navigation -->
+    <nav style="display: flex; align-items: center; gap: var(--space-1);" aria-label="Main navigation">
+      {navItems.map(item => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: currentPath.startsWith(item.href) }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Actions -->
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <!-- Search button -->
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label="Search"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+      </button>
+
+      <!-- Theme toggle -->
+      <button
+        type="button"
+        class="icon-btn"
+        id="theme-toggle"
+        aria-label="Toggle theme"
+      >
+        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav-link {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-on-surface-muted);
+    border-radius: var(--radius-sm);
+    transition: all var(--motion-quick);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-on-surface);
+    background: var(--glass-bg);
+  }
+
+  .nav-link.active {
+    color: var(--color-primary);
+    background: rgba(129, 140, 248, 0.1);
+  }
+
+  .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--color-on-surface-muted);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--motion-quick);
+  }
+
+  .icon-btn:hover {
+    color: var(--color-on-surface);
+    background: var(--glass-bg);
+  }
+
+  /* Hide nav on mobile, show hamburger later */
+  @media (max-width: 768px) {
+    nav {
+      display: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  const toggle = document.getElementById('theme-toggle');
+  const sunIcon = toggle?.querySelector('.sun-icon');
+  const moonIcon = toggle?.querySelector('.moon-icon');
+
+  function updateIcons() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (sunIcon && moonIcon) {
+      sunIcon.style.display = isDark ? 'none' : 'block';
+      moonIcon.style.display = isDark ? 'block' : 'none';
+    }
+  }
+
+  toggle?.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const isDark = current === 'dark' || (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateIcons();
+  });
+
+  updateIcons();
+</script>

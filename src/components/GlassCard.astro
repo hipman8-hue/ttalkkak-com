@@ -1,0 +1,23 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+  padding?: string;
+}
+
+const {
+  href,
+  class: className = '',
+  padding = 'var(--space-5)',
+} = Astro.props;
+
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class:list={['glass-card', 'reveal-highlight', className]}
+  style={`padding: ${padding}; display: block; text-decoration: none; color: inherit;`}
+>
+  <slot />
+</Tag>

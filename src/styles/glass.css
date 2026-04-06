@@ -1,0 +1,135 @@
+/* ============================================
+   딸깍 Design System - Glass Components
+   Liquid Glass + Fluent Reveal effects
+   ============================================ */
+
+/* --- Glass Card --- */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--motion-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-card {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-card {
+    background: var(--color-surface-container);
+  }
+}
+
+.glass-card:hover {
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* --- Glass Nav (sticky header) --- */
+.glass-nav {
+  background: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: var(--elevation-1);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-nav {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav {
+    background: var(--color-surface);
+  }
+}
+
+/* --- Glass Modal --- */
+.glass-modal {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--elevation-3);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .glass-modal {
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+  }
+}
+
+/* --- Fluent Reveal Highlight (CSS-only) --- */
+.reveal-highlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.06),
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-quick);
+}
+
+.reveal-highlight:hover::before {
+  opacity: 1;
+}
+
+/* --- Category Chips --- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  transition: background var(--motion-quick);
+}
+
+.chip-news { background: rgba(129, 140, 248, 0.15); color: var(--color-primary); }
+.chip-research { background: rgba(52, 211, 153, 0.15); color: var(--color-secondary); }
+.chip-tool { background: rgba(251, 191, 36, 0.15); color: var(--color-accent); }
+.chip-tip { background: rgba(244, 114, 182, 0.15); color: #f472b6; }
+.chip-trending { background: rgba(251, 191, 36, 0.2); color: var(--color-accent); }
+
+/* --- Difficulty Badges --- */
+.badge-beginner { background: rgba(52, 211, 153, 0.15); color: var(--color-secondary); }
+.badge-intermediate { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
+.badge-advanced { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+
+/* --- AI Summary Label --- */
+.ai-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  background: rgba(52, 211, 153, 0.1);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  color: var(--color-secondary);
+}
+
+/* --- Trust Level Badges --- */
+.trust-0 { color: var(--color-on-surface-subtle); }
+.trust-1 { color: #60a5fa; }
+.trust-2 { color: var(--color-secondary); }
+.trust-3 { color: #a855f7; }
+.trust-4 { color: var(--color-accent); }
