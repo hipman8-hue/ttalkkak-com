@@ -1,0 +1,17 @@
+---
+interface Props {
+  difficulty: string;
+}
+
+const { difficulty } = Astro.props;
+
+const map: Record<string, { label: string; class: string }> = {
+  beginner: { label: '입문', class: 'badge-beginner' },
+  intermediate: { label: '중급', class: 'badge-intermediate' },
+  advanced: { label: '고급', class: 'badge-advanced' },
+};
+
+const badge = map[difficulty] || map.intermediate;
+---
+
+<span class={`chip ${badge.class}`}>{badge.label}</span>

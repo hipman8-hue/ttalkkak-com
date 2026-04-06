@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlassCard from '../../components/GlassCard.astro';
+
+export const prerender = true;
+---
+
+<BaseLayout title="커뮤니티" description="AI에 대해 토론하고, 질문하고, 정보를 공유하세요.">
+  <section style="padding-top: var(--space-4);">
+    <div style="margin-bottom: var(--space-6);">
+      <h1 style="font-size: var(--text-title); font-weight: var(--weight-bold); margin-bottom: var(--space-2);">
+        커뮤니티
+      </h1>
+      <p style="color: var(--color-on-surface-muted); font-size: var(--text-body);">
+        AI에 대해 토론하고, 질문하고, 정보를 공유하세요.
+      </p>
+    </div>
+
+    <GlassCard padding="var(--space-8)">
+      <div style="text-align: center;">
+        <span style="font-size: 2rem;">🚀</span>
+        <h2 style="font-size: var(--text-heading); font-weight: var(--weight-semibold); margin-top: var(--space-3); margin-bottom: var(--space-2);">
+          곧 오픈합니다
+        </h2>
+        <p style="color: var(--color-on-surface-muted); max-width: 500px; margin: 0 auto;">
+          GitHub/Google 로그인, 신뢰 사다리 시스템, AI 사전 필터링이 적용된 커뮤니티가 준비 중입니다.
+        </p>
+        <div style="display: flex; gap: var(--space-3); justify-content: center; margin-top: var(--space-6); flex-wrap: wrap;">
+          <div style="padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: rgba(129, 140, 248, 0.1);">
+            <div style="font-size: var(--text-caption); color: var(--color-on-surface-subtle);">신뢰 등급</div>
+            <div style="font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--color-primary);">5단계</div>
+          </div>
+          <div style="padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: rgba(52, 211, 153, 0.1);">
+            <div style="font-size: var(--text-caption); color: var(--color-on-surface-subtle);">AI 필터링</div>
+            <div style="font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--color-secondary);">자동</div>
+          </div>
+          <div style="padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: rgba(251, 191, 36, 0.1);">
+            <div style="font-size: var(--text-caption); color: var(--color-on-surface-subtle);">모더레이션</div>
+            <div style="font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--color-accent);">투명 공개</div>
+          </div>
+        </div>
+      </div>
+    </GlassCard>
+  </section>
+</BaseLayout>

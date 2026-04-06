@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/supabase';
+
+export const prerender = true;
+
+const articles = await getArticles('tip', 30);
+
+const placeholderArticles = articles.length > 0 ? articles : [
+  {
+    title: '바이브코딩 시작하기: AI와 함께 코딩하는 법',
+    summary_ko: 'AI 코딩 도우미를 활용한 바이브코딩 입문 가이드. Claude, Cursor, GitHub Copilot 등을 활용하여 생산성을 극대화하는 방법을 알아봅니다.',
+    source_name: '딸깍',
+    category: 'tip' as const,
+    difficulty: 'beginner',
+    original_url: '#',
+    created_at: new Date().toISOString(),
+    tags: ['바이브코딩', '입문'],
+  },
+];
+---
+
+<BaseLayout title="AI 팁" description="바이브코딩, AI 활용 튜토리얼, 프롬프트 엔지니어링 가이드.">
+  <section style="padding-top: var(--space-4);">
+    <div style="margin-bottom: var(--space-6);">
+      <h1 style="font-size: var(--text-title); font-weight: var(--weight-bold); margin-bottom: var(--space-2);">
+        AI 팁
+      </h1>
+      <p style="color: var(--color-on-surface-muted); font-size: var(--text-body);">
+        바이브코딩 가이드, AI 활용 튜토리얼, 실전 워크플로우.
+      </p>
+    </div>
+
+    <div style="display: grid; gap: var(--space-4);">
+      {placeholderArticles.map((article) => (
+        <ArticleCard
+          title={article.title}
+          summary={article.summary_ko}
+          source={article.source_name}
+          category={article.category}
+          difficulty={article.difficulty}
+          originalUrl={article.original_url}
+          createdAt={article.created_at}
+          tags={article.tags}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

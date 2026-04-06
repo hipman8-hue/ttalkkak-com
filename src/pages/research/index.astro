@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/supabase';
+
+export const prerender = true;
+
+const articles = await getArticles('research', 30);
+
+const placeholderArticles = articles.length > 0 ? articles : [
+  {
+    title: 'ArXiv / HuggingFace 논문 요약이 곧 표시됩니다',
+    summary_ko: '콘텐츠 파이프라인이 연동되면 최신 AI 논문이 자동으로 수집되어 한국어로 요약됩니다. CC BY/SA 라이선스 논문만 요약을 표시합니다.',
+    source_name: '딸깍',
+    category: 'research' as const,
+    difficulty: 'intermediate',
+    original_url: '#',
+    created_at: new Date().toISOString(),
+    tags: ['논문', '연구'],
+  },
+];
+---
+
+<BaseLayout title="AI 연구" description="ArXiv, HuggingFace 최신 AI 논문을 한국어 요약으로 빠르게 파악하세요.">
+  <section style="padding-top: var(--space-4);">
+    <div style="margin-bottom: var(--space-6);">
+      <h1 style="font-size: var(--text-title); font-weight: var(--weight-bold); margin-bottom: var(--space-2);">
+        AI 연구
+      </h1>
+      <p style="color: var(--color-on-surface-muted); font-size: var(--text-body);">
+        ArXiv, HuggingFace 최신 논문. 난이도별 필터로 내 수준에 맞게.
+      </p>
+    </div>
+
+    <!-- Difficulty filter -->
+    <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-6); flex-wrap: wrap;">
+      <button class="chip badge-beginner" style="cursor: pointer; border: none;">전체</button>
+      <button class="chip badge-beginner" style="cursor: pointer; border: none; opacity: 0.6;">입문</button>
+      <button class="chip badge-intermediate" style="cursor: pointer; border: none; opacity: 0.6;">중급</button>
+      <button class="chip badge-advanced" style="cursor: pointer; border: none; opacity: 0.6;">고급</button>
+    </div>
+
+    <div style="display: grid; gap: var(--space-4);">
+      {placeholderArticles.map((article) => (
+        <ArticleCard
+          title={article.title}
+          summary={article.summary_ko}
+          source={article.source_name}
+          category={article.category}
+          difficulty={article.difficulty}
+          originalUrl={article.original_url}
+          createdAt={article.created_at}
+          tags={article.tags}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

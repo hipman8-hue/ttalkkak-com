@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GlassCard from '../../components/GlassCard.astro';
+import { getTools } from '../../lib/supabase';
+
+export const prerender = true;
+
+const tools = await getTools();
+
+const categories = ['전체', '챗봇', '코딩', '이미지', '음성', '영상', '생산성', '기타'];
+
+const placeholderTools = tools.length > 0 ? tools : [
+  {
+    name: 'Claude',
+    description: 'Anthropic의 AI 어시스턴트. 코딩, 분석, 글쓰기에 강점.',
+    category: '챗봇',
+    pricing: '무료 / Pro $20',
+    website_url: 'https://claude.ai',
+    rating: 4.8,
+    review_count: 0,
+  },
+  {
+    name: 'Cursor',
+    description: 'AI 기반 코드 에디터. VS Code 포크에 AI 기능 통합.',
+    category: '코딩',
+    pricing: '무료 / Pro $20',
+    website_url: 'https://cursor.com',
+    rating: 4.7,
+    review_count: 0,
+  },
+  {
+    name: 'Midjourney',
+    description: 'AI 이미지 생성 도구. 고품질 아트워크와 디자인 에셋.',
+    category: '이미지',
+    pricing: '$10/월~',
+    website_url: 'https://midjourney.com',
+    rating: 4.6,
+    review_count: 0,
+  },
+];
+---
+
+<BaseLayout title="AI 도구" description="AI 도구 디렉토리. 카테고리별 필터, 가격 비교, 사용자 리뷰.">
+  <section style="padding-top: var(--space-4);">
+    <div style="margin-bottom: var(--space-6);">
+      <h1 style="font-size: var(--text-title); font-weight: var(--weight-bold); margin-bottom: var(--space-2);">
+        AI 도구
+      </h1>
+      <p style="color: var(--color-on-surface-muted); font-size: var(--text-body);">
+        AI 도구 디렉토리. 카테고리별 필터, 가격 비교.
+      </p>
+    </div>
+
+    <!-- Category filter -->
+    <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-6); flex-wrap: wrap; overflow-x: auto;">
+      {categories.map((cat, i) => (
+        <button
+          class="chip chip-tool"
+          style={`cursor: pointer; border: none; ${i !== 0 ? 'opacity: 0.6;' : ''}`}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Tool Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4);">
+      {placeholderTools.map((tool) => (
+        <GlassCard href={tool.website_url} padding="var(--space-5)">
+          <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-3);">
+            <div>
+              <h3 style="font-size: var(--text-body); font-weight: var(--weight-semibold); color: var(--color-on-surface);">
+                {tool.name}
+              </h3>
+              <span class="chip chip-tool" style="margin-top: var(--space-1);">{tool.category}</span>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: var(--text-small); color: var(--color-accent); font-weight: var(--weight-semibold);">
+                {'★'.repeat(Math.round(tool.rating))} {tool.rating}
+              </div>
+            </div>
+          </div>
+          <p style="font-size: var(--text-small); color: var(--color-on-surface-muted); margin-bottom: var(--space-3); line-height: 1.5;">
+            {tool.description}
+          </p>
+          <div style="font-size: var(--text-caption); color: var(--color-on-surface-subtle);">
+            {tool.pricing}
+          </div>
+        </GlassCard>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

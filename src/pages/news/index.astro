@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles } from '../../lib/supabase';
+
+export const prerender = true;
+
+const articles = await getArticles('news', 30);
+
+// Placeholder data for when Supabase is not connected
+const placeholderArticles = articles.length > 0 ? articles : [
+  {
+    title: 'AI 뉴스 콘텐츠가 곧 표시됩니다',
+    summary_ko: '콘텐츠 파이프라인이 연동되면 최신 AI 뉴스가 자동으로 수집되어 표시됩니다. RSS, ArXiv, HuggingFace 등 다양한 소스에서 수집합니다.',
+    source_name: '딸깍',
+    category: 'news' as const,
+    difficulty: null,
+    original_url: '#',
+    created_at: new Date().toISOString(),
+    tags: ['AI', '뉴스'],
+  },
+];
+---
+
+<BaseLayout title="AI 뉴스" description="최신 AI 업계 동향과 뉴스를 AI 요약으로 빠르게 파악하세요.">
+  <section style="padding-top: var(--space-4);">
+    <div style="margin-bottom: var(--space-6);">
+      <h1 style="font-size: var(--text-title); font-weight: var(--weight-bold); margin-bottom: var(--space-2);">
+        AI 뉴스
+      </h1>
+      <p style="color: var(--color-on-surface-muted); font-size: var(--text-body);">
+        AI 업계 최신 동향을 자동 수집 + AI 요약으로 한눈에.
+      </p>
+    </div>
+
+    <div style="display: grid; gap: var(--space-4);">
+      {placeholderArticles.map((article) => (
+        <ArticleCard
+          title={article.title}
+          summary={article.summary_ko}
+          source={article.source_name}
+          category={article.category}
+          difficulty={article.difficulty}
+          originalUrl={article.original_url}
+          createdAt={article.created_at}
+          tags={article.tags}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>

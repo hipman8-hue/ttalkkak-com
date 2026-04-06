@@ -1,0 +1,77 @@
+---
+import GlassCard from './GlassCard.astro';
+import AiSummaryLabel from './AiSummaryLabel.astro';
+import DifficultyBadge from './DifficultyBadge.astro';
+
+interface Props {
+  title: string;
+  summary?: string | null;
+  source: string;
+  category: string;
+  difficulty?: string | null;
+  originalUrl: string;
+  createdAt: string;
+  tags?: string[];
+  compact?: boolean;
+}
+
+const {
+  title,
+  summary,
+  source,
+  category,
+  difficulty,
+  originalUrl,
+  createdAt,
+  tags = [],
+  compact = false,
+} = Astro.props;
+
+const categoryMap: Record<string, { label: string; class: string }> = {
+  news: { label: 'AI 뉴스', class: 'chip-news' },
+  research: { label: '연구', class: 'chip-research' },
+  tool: { label: '도구', class: 'chip-tool' },
+  tip: { label: '팁', class: 'chip-tip' },
+};
+
+const cat = categoryMap[category] || { label: category, class: 'chip-news' };
+
+function timeAgo(dateStr: string): string {
+  const now = new Date();
+  const date = new Date(dateStr);
+  const diffMs = now.getTime() - date.getTime();
+  const diffMin = Math.floor(diffMs / 60000);
+  const diffHour = Math.floor(diffMin / 60);
+  const diffDay = Math.floor(diffHour / 24);
+
+  if (diffMin < 1) return '방금';
+  if (diffMin < 60) return `${diffMin}분 전`;
+  if (diffHour < 24) return `${diffHour}시간 전`;
+  if (diffDay < 7) return `${diffDay}일 전`;
+  return date.toLocaleDateString('ko-KR');
+}
+---
+
+<GlassCard href={originalUrl} padding={compact ? 'var(--space-4)' : 'var(--space-5)'}>
+  <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-2); flex-wrap: wrap;">
+    <span class={`chip ${cat.class}`}>{cat.label}</span>
+    {difficulty && <DifficultyBadge difficulty={difficulty} />}
+  </div>
+
+  <h3 style={`font-size: ${compact ? 'var(--text-small)' : 'var(--text-body)'}; font-weight: var(--weight-semibold); margin-bottom: var(--space-2); color: var(--color-on-surface); line-height: 1.4;`}>
+    {title}
+  </h3>
+
+  {!compact && summary && (
+    <p style="font-size: var(--text-small); color: var(--color-on-surface-muted); margin-bottom: var(--space-3); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+      {summary}
+    </p>
+  )}
+
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
+    <span style="font-size: var(--text-caption); color: var(--color-on-surface-subtle);">
+      {timeAgo(createdAt)} -- {source}
+    </span>
+    {summary && <AiSummaryLabel originalUrl={originalUrl} />}
+  </div>
+</GlassCard>
